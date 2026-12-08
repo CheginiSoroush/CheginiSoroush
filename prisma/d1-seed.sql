@@ -377,6 +377,22 @@ ON CONFLICT("slug") DO UPDATE SET
   "description" = excluded."description", "descriptionEn" = excluded."descriptionEn",
   "category" = excluded."category", "tags" = excluded."tags", "icon" = excluded."icon",
   "featured" = excluded."featured", "order" = excluded."order";
+INSERT INTO "Project" ("id", "slug", "title", "titleEn", "repo", "demoUrl", "description", "descriptionEn", "category", "tags", "icon", "featured", "views", "order", "createdAt")
+VALUES ('cmxgramclient0000000000001a', 'xgram', 'ایکس‌گرام', 'Xgram', 'CheginiSoroush/Xgram', 'https://cheginisoroush.github.io/Xgram/', 'کلاینت تلگرام مستقل و حریم‌خصوصی‌محور برای اندروید — حالت شبح، سیستم پلاگین، پراکسی‌های داخلی و بیش از ۱۰۰ قابلیت؛ به‌صورت پچ‌ست کاتلین روی کلاینت رسمی، با لندینگ اختصاصی.', 'An independent, privacy-first Telegram client for Android — ghost mode, a plugin system, built-in proxies and 100+ features; shipped as a Kotlin patchset on top of the official client, with a dedicated landing page.', 'tools', '["Kotlin","Android","Telegram","Privacy","Plugins"]', '👻', 0, 0, 1001, '2026-12-08T00:00:00.000Z')
+ON CONFLICT("slug") DO UPDATE SET
+  "title" = excluded."title", "titleEn" = excluded."titleEn", "repo" = excluded."repo",
+  "demoUrl" = excluded."demoUrl",
+  "description" = excluded."description", "descriptionEn" = excluded."descriptionEn",
+  "category" = excluded."category", "tags" = excluded."tags", "icon" = excluded."icon",
+  "featured" = excluded."featured", "order" = excluded."order";
+INSERT INTO "Project" ("id", "slug", "title", "titleEn", "repo", "demoUrl", "description", "descriptionEn", "category", "tags", "icon", "featured", "views", "order", "createdAt")
+VALUES ('cmcheetagram0000000000001a', 'cheetagram', 'چیتاگرام', 'Cheetagram', 'CheginiSoroush/cheetagram', NULL, 'کلاینت تلگرام سریع برای اندروید — دانلود ترتیبی ویدیوها در پس‌زمینه، رابط با هویت چیتا و کاوشگر سریع چت‌ها؛ فورک کلاینت رسمی تلگرام (نسخهٔ ۱۳.۲.۲ DrKLO) با مجوز GPL-2.0.', 'A fast Telegram client for Android — sequential background video downloads, a cheetah-branded UI and quick chat navigation; fork of Telegram for Android (DrKLO v13.2.2), GPL-2.0.', 'tools', '["Java","Android","Telegram","Fork","GPL-2.0"]', '🐆', 0, 0, 1002, '2026-12-08T00:00:00.000Z')
+ON CONFLICT("slug") DO UPDATE SET
+  "title" = excluded."title", "titleEn" = excluded."titleEn", "repo" = excluded."repo",
+  "demoUrl" = excluded."demoUrl",
+  "description" = excluded."description", "descriptionEn" = excluded."descriptionEn",
+  "category" = excluded."category", "tags" = excluded."tags", "icon" = excluded."icon",
+  "featured" = excluded."featured", "order" = excluded."order";
 INSERT INTO "Article" ("id", "slug", "title", "titleEn", "excerpt", "excerptEn", "content", "category", "icon", "readTime", "views", "likes", "publishedAt", "demoUrl")
 VALUES ('cmvpmktc30015rh5btounlxvs', 'overcoming-laziness-roadmap', 'نقشه راه غلبه بر تنبلی', 'Roadmap to Overcoming Laziness', 'یک وب‌اپلیکیشن تعاملی بر پایه روانشناسی رفتار و مهندسی عادت‌ها؛ برنامه ۳۰ روزه‌ای برای غلبه بر تنبلی با تمرکز بر قانون ۲ دقیقه‌ای.', 'An interactive web app built on behavioral psychology and habit engineering — a 30-day program for beating laziness, centered on the Two-Minute Rule.', '## 🧠 کدنویسی برای ذهن انسان
 

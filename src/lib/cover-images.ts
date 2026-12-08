@@ -17,6 +17,7 @@ export const COVER_IMAGES: Record<string, string> = {
   "aurora-vpn-landing": "/photos/covers/aurora-vpn-landing.webp",
   "bot-boilerplate": "/photos/covers/bot-boilerplate.webp",
   "channel-manager": "/photos/covers/channel-manager.webp",
+  "cheetagram": "/photos/covers/cheetagram.webp",
   "cheginisoroush": "/photos/covers/cheginisoroush.webp",
   "cinematic-solar-system": "/photos/covers/cinematic-solar-system.webp",
   "clean-ip-scanner": "/photos/covers/clean-ip-scanner.webp",
@@ -72,4 +73,5 @@ export const COVER_IMAGES: Record<string, string> = {
   "vampsole-website": "/photos/covers/vampsole-website.webp",
   "willpower-science-amcc": "/photos/covers/willpower-science-amcc.webp",
   "workout": "/photos/covers/workout.webp",
+  "xgram": "/photos/covers/xgram.webp",
 };
