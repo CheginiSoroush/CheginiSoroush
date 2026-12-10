@@ -6,6 +6,7 @@
 export const COVER_IMAGES: Record<string, string> = {
   "aiflash": "/photos/covers/aiflash.webp",
   "aiflash-showcase-web": "/photos/covers/aiflash-showcase-web.webp",
+  "all-maps-scraper-kit": "/photos/covers/all-maps-scraper-kit.webp",
   "android": "/photos/covers/android.webp",
   "aramia-cbt": "/photos/covers/aramia-cbt.webp",
   "argus-vpn": "/photos/covers/argus-vpn.webp",
