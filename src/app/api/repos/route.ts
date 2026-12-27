@@ -1204,7 +1204,9 @@ export async function GET(request: Request) {
   }
 
   const refresh = url.searchParams.get("refresh") === "1";
-  if (refresh) {
+  if (refresh && cache.data && Date.now() - cache.data.fetchedAt > 60 * 1000) {
+    // Public refresh is honored at most once a minute so it cannot be used
+    // to hammer the GitHub API / DB snapshot writes in a loop.
     cache.data = null; // bypass fresh memory cache
   }
   const payload = await load();

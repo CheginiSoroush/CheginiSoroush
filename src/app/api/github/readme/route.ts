@@ -1,17 +1,26 @@
 import { NextRequest, NextResponse } from "next/server";
+import { GITHUB_HANDLE } from "@/lib/site-config";
 
 /**
  * GET /api/github/readme?repo=owner/name
  *
  * Server-side README proxy for the project detail dialog. Fetches the raw
- * README from GitHub (authenticated with GITHUB_TOKEN when present, so
- * private repos work too) and returns plain markdown. The client renders it
+ * README from GitHub and returns plain markdown. The client renders it
  * with react-markdown — raw HTML is never executed.
  *
- * In-memory cache (30 min) keeps repeated dialog opens free of GitHub calls.
+ * SECURITY: only PUBLIC repos owned by GITHUB_HANDLE are served. Private
+ * repo names and curated summaries are shown on the site on purpose, but
+ * full README content of private repos must never leave through here —
+ * the server token can read them, so visibility is verified against the
+ * GitHub API before the README is fetched. Private/other-owner repos get
+ * a plain 404, indistinguishable from a missing repo.
+ *
+ * In-memory cache (30 min, bounded) keeps repeated dialog opens free of
+ * GitHub calls.
  */
 
 const MEMORY_TTL_MS = 30 * 60 * 1000;
+const MAX_CACHE_ENTRIES = 100;
 
 const globalForReadme = globalThis as unknown as {
   readmeCache?: Map<string, { content: string | null; at: number }>;
@@ -58,6 +67,12 @@ export async function GET(request: NextRequest) {
     return NextResponse.json({ error: "invalid repo" }, { status: 400 });
   }
 
+  // Only the site owner's repos; anything else is a plain 404.
+  const owner = repo.slice(0, repo.indexOf("/"));
+  if (owner.toLowerCase() !== GITHUB_HANDLE.toLowerCase()) {
+    return NextResponse.json({ content: null }, { status: 404 });
+  }
+
   const cached = cache.get(repo);
   if (cached && Date.now() - cached.at < MEMORY_TTL_MS) {
     return NextResponse.json(
@@ -74,6 +89,21 @@ export async function GET(request: NextRequest) {
     const token = process.env.GITHUB_TOKEN;
     if (token) headers.Authorization = `Bearer ${token}`;
 
+    // Verify the repo is public before touching its README. The token can
+    // read private repos, so this check is the whole point of the endpoint
+    // being safe to expose unauthenticated.
+    const metaRes = await fetch(`https://api.github.com/repos/${repo}`, {
+      headers: { ...headers, Accept: "application/vnd.github+json" },
+      cache: "no-store",
+    });
+    if (!metaRes.ok) {
+      return NextResponse.json({ content: null }, { status: 404 });
+    }
+    const meta = (await metaRes.json()) as { private?: boolean };
+    if (meta.private !== false) {
+      return NextResponse.json({ content: null }, { status: 404 });
+    }
+
     const res = await fetch(`https://api.github.com/repos/${repo}/readme`, {
       headers,
       cache: "no-store",
@@ -82,6 +112,11 @@ export async function GET(request: NextRequest) {
     const raw = res.ok ? await res.text() : null;
     // Rewrite repo-relative asset URLs before handing markdown to the client.
     const content = raw ? absolutize(raw, repo) : null;
+    if (cache.size >= MAX_CACHE_ENTRIES) {
+      // Evict oldest insertion to keep the cache bounded.
+      const oldest = cache.keys().next().value;
+      if (oldest !== undefined) cache.delete(oldest);
+    }
     cache.set(repo, { content, at: Date.now() });
 
     return NextResponse.json(
