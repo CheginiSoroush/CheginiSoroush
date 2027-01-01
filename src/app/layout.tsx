@@ -134,8 +134,15 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
         <script
+          // Early theme/lang init. The leading window.__name shim is for the
+          // OpenNext (esbuild keepNames) build: next-themes injects its no-flash
+          // script via Function.prototype.toString(), which serializes the
+          // esbuild-instrumented __name(k2,"k2") call into the browser — an
+          // undefined global there. Defining the identity shim first lets that
+          // script run cleanly instead of dying with a ReferenceError (which
+          // also silently disabled its pre-hydration theme init).
           dangerouslySetInnerHTML={{
-            __html: `(function(){try{var t=localStorage.getItem('theme')||'dark';document.documentElement.classList.toggle('dark',t!=='light');document.documentElement.classList.toggle('light',t==='light');var l=localStorage.getItem('imsoroush-lang');if(l!=='fa'&&l!=='en'){l=(navigator.language&&navigator.language.toLowerCase().indexOf('fa')===0)?'fa':'en';}if(l==='fa'){document.documentElement.lang='fa';document.documentElement.dir='rtl';}else{document.documentElement.lang='en';document.documentElement.dir='ltr';}}catch(e){document.documentElement.classList.add('dark');}})();`,
+            __html: `(function(){try{window.__name=window.__name||function(f){return f};var t=localStorage.getItem('theme')||'dark';document.documentElement.classList.toggle('dark',t!=='light');document.documentElement.classList.toggle('light',t==='light');var l=localStorage.getItem('imsoroush-lang');if(l!=='fa'&&l!=='en'){l=(navigator.language&&navigator.language.toLowerCase().indexOf('fa')===0)?'fa':'en';}if(l==='fa'){document.documentElement.lang='fa';document.documentElement.dir='rtl';}else{document.documentElement.lang='en';document.documentElement.dir='ltr';}}catch(e){document.documentElement.classList.add('dark');}})();`,
           }}
         />
       </head>
