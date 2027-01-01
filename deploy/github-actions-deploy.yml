@@ -22,6 +22,12 @@ on:
     branches: [main]
   workflow_dispatch:
 
+# Least privilege (audit follow-up): the GITHUB_TOKEN is only used to check
+# out the repository — all deploys talk to Cloudflare via the API token
+# secret, never to GitHub via GITHUB_TOKEN.
+permissions:
+  contents: read
+
 concurrency:
   group: deploy-production
   cancel-in-progress: false
@@ -31,10 +37,13 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
-        uses: actions/checkout@v5
+        # SHA-pinned (audit follow-up); Dependabot bumps these via the
+        # version comments. actions/checkout v5.1.0
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
 
       - name: Setup bun
-        uses: oven-sh/setup-bun@v2
+        # oven-sh/setup-bun v2.2.0
+        uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
         with:
           bun-version: latest
 
