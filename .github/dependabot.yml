@@ -1,0 +1,20 @@
+# Dependabot — audit follow-up (2027-01-01).
+#
+# Ecosystems present in this repository:
+#   github-actions  → .github/workflows/*.yml (SHA-pinned actions are
+#                     updated via the "# vX.Y.Z" version comments).
+#   npm             → package.json + bun.lock.
+#
+# Note: Dependabot only scans .github/workflows/*.yml, not the reference
+# copies under deploy/ — keep those in sync when a workflow changes.
+version: 2
+updates:
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+
+  - package-ecosystem: "npm"
+    directory: "/"
+    schedule:
+      interval: "weekly"

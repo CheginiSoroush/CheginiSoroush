@@ -21,11 +21,9 @@ const nextConfig: NextConfig = {
   poweredByHeader: false,
 
   // Security headers on every response (audit FIND-004 / Phase C).
-  // CSP ships Report-Only first so real violations can be observed from the
-  // browser console without any risk of breaking the site; frame-ancestors
-  // therefore has no enforcement effect yet — X-Frame-Options: DENY covers
-  // clickjacking in the meantime. Hardening to enforcing CSP is a follow-up
-  // once the report phase is quiet.
+  // CSP is now ENFORCING (audit follow-up 2027-01-01): the Report-Only phase
+  // stayed quiet, so the same directive set ships enforced. X-Frame-Options
+  // DENY is kept as defense-in-depth alongside frame-ancestors 'none'.
   async headers() {
     return [
       {
@@ -45,7 +43,7 @@ const nextConfig: NextConfig = {
               "camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()",
           },
           {
-            key: "Content-Security-Policy-Report-Only",
+            key: "Content-Security-Policy",
             value: [
               "default-src 'self'",
               "base-uri 'self'",
