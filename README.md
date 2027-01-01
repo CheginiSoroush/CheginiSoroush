@@ -4,16 +4,17 @@
   </a>
   <br/><sub>▲ my bilingual (EN/FA) home on the web — click to visit</sub>
 </div>
+
 # Hi, I'm Soroush Chegini 👋
 
-**Full-Stack Developer · AI & Automation** — Kermanshah, Iran · Open to remote work
+**Full-Stack Developer — Serverless · Telegram Bots · Android** — Kermanshah, Iran · Open to remote work
 
-I ship complete products end-to-end: AI-integrated applications, serverless automation, and developer tooling. Author of **20+ shipped tools and bots** with **1,000+ automated tests** written across projects. Core stack: **TypeScript / Next.js, Python, Bash, and Cloudflare Workers**.
+I build and ship complete products solo: **62 repositories** spanning serverless panels on Cloudflare Workers, **17 Telegram bots**, two Android apps, CLI tools and bilingual web apps — with **1,000+ automated tests** across projects.
 
-- 🔭 Currently focused on: AI-powered automation & developer tooling
-- 🧪 Engineering culture: automated testing, CI/CD, shellcheck-clean code
-- 🌐 Portfolio with live demos: **[imsoroush.ir](https://imsoroush.ir)**
-- 📫 Contact: imsoroushchegini@gmail.com · [LinkedIn](https://linkedin.com/in/soroushchegini)
+- 🤖 17 Telegram bots, mostly serverless on Cloudflare Workers (D1, KV, Queues)
+- 📱 Android/Kotlin: a privacy-first Telegram client and an Xray-core VPN client
+- ⚡ Serverless infrastructure that runs cheap and deploys in minutes
+- 🌐 Portfolio: **[imsoroush.ir](https://imsoroush.ir)** · [LinkedIn](https://linkedin.com/in/soroushchegini)
 
 ---
 
@@ -21,25 +22,33 @@ I ship complete products end-to-end: AI-integrated applications, serverless auto
 
 | Project | What it is | Highlights |
 |---|---|---|
-| **[clean-ip-scanner](https://github.com/CheginiSoroush/clean-ip-scanner)** | Real-time CDN preferred-IP scanner (web edition) | 37k+ LOC TypeScript · Next.js 16 + standalone Bun socket.io scan engine + Caddy gateway · Google IP hunter & WARP probing · bilingual RTL UI · Telegram digests |
-| **[flash-panel](https://github.com/CheginiSoroush/flash-panel)** | Serverless VLESS/Trojan panel on Cloudflare Workers | 14k LOC TypeScript · 636 tests · subscriptions for Xray/Clash/v2rayNG/Hiddify · CI/CD |
-| **[ubuntu-optimizer](https://github.com/CheginiSoroush/ubuntu-optimizer)** | Self-updating Bash CLI with 23 system tools | 510+ tests · bilingual EN/FA · **selected for the XERJ Corpus Hub** as a reference implementation for AI coding agents |
-| **[obsidian-sync-scripts](https://github.com/CheginiSoroush/obsidian-sync-scripts)** | Obsidian vault sync engine in pure Bash | 7,380 LOC · 579 tests incl. fuzz & PTY suites · self-discovered and **fixed a critical git argument-injection vulnerability** · ShellCheck CI |
-| **[projdump](https://github.com/CheginiSoroush/projdump)** | Converts codebases into AI-ready files (Markdown/XML/JSON) | zero dependencies · token budgets · 70+ tests · CI + automated releases |
-| **[KV-Dumper](https://github.com/CheginiSoroush/KV-Dumper)** | Telegram publish queue on Workers + D1 | atomic job claiming · 429 retries & DLQ · v2 rewrite shipped via PR · CI/CD |
+| **[Xgram](https://github.com/CheginiSoroush/Xgram)** | Privacy-first Telegram client for Android | Ghost mode, plugins, built-in proxies, 100+ features · Kotlin patchset on Telegram source |
+| **[Derafsh-Vpn](https://github.com/CheginiSoroush/Derafsh-Vpn)** | One-tap Android VPN client on Xray-core | Auto fastest-server selection · VMess/VLESS/Trojan/Shadowsocks · bilingual EN/FA · GPL-3.0 |
+| **[flash-panel](https://github.com/CheginiSoroush/flash-panel)** | Serverless VLESS/Trojan panel on Cloudflare Workers | 690 tests · subscriptions for Xray/Clash/v2rayNG/Hiddify · encrypted backups · CI/CD |
+| **[clean-ip-scanner](https://github.com/CheginiSoroush/clean-ip-scanner)** | Real-time CDN preferred-IP scanner | Next.js 16 + Bun scan engine · Google IP hunter & WARP probing · hardened security model · bilingual RTL UI |
+| **[projdump](https://github.com/CheginiSoroush/projdump)** | Codebase → one AI-ready file (Markdown/XML/JSON) | Pure Bash, zero dependencies · secret guard with redaction · 83 tests |
+| **[ubuntu-optimizer](https://github.com/CheginiSoroush/ubuntu-optimizer)** | Self-updating Bash CLI with 23 system tools | 594 bats tests in CI · bilingual EN/FA · JSON reports & systemd timers |
 
-## 🧰 Tech Stack
+More: [obsidian-sync-scripts](https://github.com/CheginiSoroush/obsidian-sync-scripts) (vault sync in pure Bash), [KV-Dumper](https://github.com/CheginiSoroush/KV-Dumper) (Telegram publish queue on Workers + D1), [flash-wizard](https://github.com/CheginiSoroush/flash-wizard) (one-click panel deploy wizard).
+
+## 🧰 Skills
+
+| Area | Stack |
+|---|---|
+| Serverless | Cloudflare Workers, D1, KV, Queues, Durable Objects |
+| Bots & automation | Telegram Bot API, webhooks, schedulers |
+| Android | Kotlin, Jetpack Compose, Xray-core |
+| Web | TypeScript, Next.js, React, Tailwind CSS, Prisma, Three.js |
+| CLI & systems | Bash, Python, CI/CD, automated testing |
 
 ![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=flat&logo=typescript&logoColor=white)
-![Next.js](https://img.shields.io/badge/Next.js-000000?style=flat&logo=nextdotjs&logoColor=white)
-![React](https://img.shields.io/badge/React-61DAFB?style=flat&logo=react&logoColor=black)
+![Kotlin](https://img.shields.io/badge/Kotlin-7F52FF?style=flat&logo=kotlin&logoColor=white)
 ![Python](https://img.shields.io/badge/Python-3776AB?style=flat&logo=python&logoColor=white)
 ![Bash](https://img.shields.io/badge/Bash-4EAA25?style=flat&logo=gnubash&logoColor=white)
 ![Cloudflare Workers](https://img.shields.io/badge/Cloudflare%20Workers-F38020?style=flat&logo=cloudflare&logoColor=white)
+![Next.js](https://img.shields.io/badge/Next.js-000000?style=flat&logo=nextdotjs&logoColor=white)
+![Android](https://img.shields.io/badge/Android-3DDC84?style=flat&logo=android&logoColor=white)
 ![Three.js](https://img.shields.io/badge/Three.js-000000?style=flat&logo=threedotjs&logoColor=white)
-![Gemini API](https://img.shields.io/badge/Gemini%20API-8E75B2?style=flat&logo=google&logoColor=white)
-![Tailwind CSS](https://img.shields.io/badge/Tailwind%20CSS-06B6D4?style=flat&logo=tailwindcss&logoColor=white)
-![Prisma](https://img.shields.io/badge/Prisma-2D3748?style=flat&logo=prisma&logoColor=white)
 
 ---
 
